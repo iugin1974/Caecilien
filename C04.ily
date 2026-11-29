@@ -1,0 +1,58 @@
+Global = {
+\time 4/4
+\key d \major
+\accidentalStyle modern
+\compressEmptyMeasures
+}
+
+piece = "1b. Recitativo accompagnato e coro"
+
+Violoncello =  \relative f {
+    f8 ( _\p f8 -. f8 -. f8 ) f8 ( f8 -. f8 -. f8 ) | % 2
+    e16 ( gis16 ) h16 ( gis16 ) r16 h16 ( d16 h16 ) r16 gis16 ( h16 gis16
+    ) r16 h16 ( d16 h16 ) | % 3
+    dis,16 ( fis16 ) a16 ( fis16 ) dis16 ( a'16 ) c16 ( a16 ) dis,16 (
+    fis16 ) a16 ( fis16 ) dis8 dis8 | % 4
+    e4. c'8 h2 | % 5
+    ais8 ais8 ais8 ais8 r16 cis,16 ( e16 cis16 ) r16 e16 ( g16 e16 ) | % 6
+    r16 cis16 ( e16 cis16 ) r16 e16 ( g16 e16 ) r16 cis16 ( e16 cis16 )
+    r16 e16 ( g16 e16 ) | % 7
+    a,8 a'8 r16 a16 ( cis16 a16 ) d8 d,8 r16 d16 ( f16 d16 ) | % 8
+    a'8 a,8 r16 a'16 ( cis16 a16 ) e'8 e,8 g,8 g8 | % 9
+    fis16 fis'16 a16 fis16 dis'8 fis,8 r16 e16 ( a16 e16 ) c'8 a8 |
+    \barNumberCheck #10
+    e16 g16 ( b16 ) g16 e'8 d,8 cis ?16 e16 ( g16 e16 ) cis16 cis'16 ( e16
+    cis16 ) | % 11
+    d8 a8 fis8 d8 c8 c8 c8 c8 | % 12
+    h8 h8 h8 h8 a4 r4 | % 13
+    r2 r4 r8 r16 a16 _\f | % 14
+    a'4. r16 a16 cis4 r4 | % 15
+    d,4 r4 e4 -! a,4 -! | % 16
+    a'16 a,16 e'16 cis16 fis16 fis,16 d'16 h16 cis8 a'8 d,8 h'8 | % 17
+    cis,8 a'16 cis16 d16 h16 cis8 h16 gis16 a16 cis,16 h8 gis'8 | % 18
+    a4 r4 r2 | % 19
+    R1*3 | % 22
+    d,4 r4 cis'16 e,16 e16 \trill d16 r4 | % 23
+    a'16 cis,16 cis16 \trill h16 r4 fis''16 a,16 a16 \trill g16 r4 | % 24
+    d'16 d,16 a'16 fis16 h16 h,16 g'16 e16 fis8 d'8 g,8 g,8 | % 25
+    fis8 d'16 fis16 g16 e16 fis8 h16 cis16 d16 fis,16 e8 a,8 | % 26
+    d,4 r4 r2 | % 27
+    R1*3 | \barNumberCheck #30
+    a'4 r4 a'16 a,16 e'16 cis16 fis16 d16 h'16 e,16 | % 31
+    cis'4 r4 a16 cis,16 cis16 \trill h16 r4 | % 32
+    fis''16 a,16 a16 \trill gis16 r4 d'16 fis,16 fis16 \trill e16 r4 | % 33
+    h'16 d,16 d16 \trill cis16 r4 d'16 h16 cis16 a16 h8 e,8 | % 34
+    a,4 r4 fis'4 r4 | % 35
+    g16 g,16 d'16 h16 e16 c16 a'16 d,16 h'8. g16 c8 a16 d16 | % 36
+    h4 r4 g4 r4 | % 37
+    r2 r4 a4 | % 38
+    d,4 r4 d'16 d,16 a'16 fis16 h16 h,16 g'16 e16 | % 39
+    fis4 cis'16 e,16 e16 \trill d16 r4 a'16 cis,16 cis16 \trill h16 |
+    \barNumberCheck #40
+    r4 fis''16 a,16 a16 \trill g16 r4 d'16 fis,16 fis16 \trill e16 | % 41
+    e16 cis'16 d16 fis,16 g8 a8 d,4 r4 \bar "|."
+    }
+
+Continuo = \figuremode {
+  
+}

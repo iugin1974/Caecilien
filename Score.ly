@@ -1,0 +1,73 @@
+\version "2.26.0"
+\language "deutsch"
+#(set-global-staff-size 19)
+\pointAndClickOff
+
+\paper {
+  print-all-headers = ##f
+  system-system-spacing.padding = #10
+}
+
+scoreCello = #(define-scheme-function () ()
+  #{
+    \score {
+      <<
+        \new FiguredBass $(ly:parser-lookup 'Continuo)
+        \new Staff << \clef "bass"
+                      $(ly:parser-lookup 'Global)
+                      $(ly:parser-lookup 'Violoncello) >>
+
+      >>
+      \header { piece = $(ly:parser-lookup 'piece) }
+    }
+  #})
+
+scoreVoice = #(define-scheme-function () ()
+  #{
+    \score {
+      <<
+        \new ChoirStaff <<
+        \new Staff << $(ly:parser-lookup 'Global)
+                      \new Voice = "voice" { \autoBeamOff $(ly:parser-lookup 'Voice) } >>
+        \new Lyrics \lyricsto "voice" $(ly:parser-lookup 'Text)
+        \new FiguredBass $(ly:parser-lookup 'Continuo)
+        \new Staff << \clef "bass"
+                      $(ly:parser-lookup 'Global)
+                      $(ly:parser-lookup 'Violoncello) >>
+      >>
+    >>
+      \header { piece = $(ly:parser-lookup 'piece) }
+    }
+  #})
+
+\include "C01.ily"
+sCuno = \scoreCello
+
+\include "C02.ily"
+sCdue = \scoreCello
+
+\include "C03.ily"
+sCtre = \scoreVoice
+
+\include "C04.ily"
+sCquattro = \scoreCello
+
+\include "C05.ily"
+sCcinque = \scoreCello
+
+\include "C06.ily"
+sCsei = \scoreVoice
+
+\include "C07.ily"
+sCsette = \scoreVoice
+
+\include "C08.ily"
+sCotto = \scoreCello
+
+%% raggruppamento: ogni \bookpart inizia su una nuova pagina
+\bookpart { \sCuno }
+\bookpart { \sCdue \sCtre }            % C02 e C03 insieme
+\bookpart { \sCquattro }
+\bookpart { \sCcinque }
+\bookpart { \sCsei \sCsette } % C05, C06, C07 insieme
+\bookpart { \sCotto }
