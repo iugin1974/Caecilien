@@ -7,6 +7,60 @@ Global = {
 
 piece = "1b. Recitativo accompagnato e coro"
 
+Voice = \relative h {
+  \clef "treble_8"
+  r2 r4 r8 h |
+  h h r4 h8. h16 h8 h8 |
+  c4 r8 c c c c a |
+  e2 r |
+  r2 r4 r8 e |
+  cis' cis r4 e,8 e e8. fis16 |
+  g4 r8 g d' f, f f |
+  e2 r8 e e e |
+  a4. a8 e2 |
+  R1 |
+  r2 r8 a a a |
+  d r16 d e8 h cis4 r8 a |
+  cis4. r16 cis e4 r |
+  r2 r4 r8 r16 e |
+  fis8 r16 d d8 cis a4 r |
+  R1*2 |
+  r4 r8 e e4 r8 e |
+  a4 r8 a cis4 r8 e |
+  g, g r4 r4 r8 e'8 |
+  e8. d16 cis16[ h]  a8 g4. fis8 |
+  fis4 r r2 |
+  R1*3 |
+  r4 r8 fis a4 r8 fis |
+  h4 r8 g cis4 r8 a |
+  d d r d, fis4 a |
+  d h gis4. a8 |
+  a4 r r2 |
+  R1*3 |
+  r4 r8 a a a d a |
+  h4 r r2 |
+  r4 r8 d8 g4 e |
+  cis4. d8 a4 r |
+  R1*4 \bar "|."
+}
+
+Text = \lyricmode {
+  \set ignoreMelismata = ##t
+  Na -- tur lag un -- ter ei -- ner Last
+un -- ei -- ni -- ger A -- tom,
+  Na -- tur lag un -- ter ei -- ner Last
+un -- ei -- ni -- ger A -- tom,
+ihr Haupt ge -- senkt hin -- ab.
+Die Sil -- ber -- stimm’ er -- klang von fern:
+er -- steh! Er -- steh! Er -- steh! du mehr als tot.
+Und kalt, und warm, und feucht, und tro -- cken nahm
+je -- des sei -- _ nen eig’ -- nen Platz,
+Und kalt, und warm, und feucht, und tro -- cken nahm
+je -- des sei -- nen eig’ -- nen Platz,
+ge -- hor -- sam der Mu -- sik.
+ge -- hor -- sam der Mu -- sik.
+}
+
 VioloncelloOne =  \relative f {
   f8 ( _\p f8 -. f8 -. f8 ) f8 ( f8 -. f8 -. f8 ) | % 2
   e16 ( gis16 ) h16 ( gis16 ) r16 h16 ( d16 h16 ) r16 gis16 ( h16 gis16
@@ -54,16 +108,16 @@ VioloncelloOne =  \relative f {
 }
 
 VioloncelloTwo = \relative f {
-\repeat unfold 8 f8 |
-\repeat unfold 8 e8 |
-\repeat unfold 8 dis8 |
-e1 |
-\repeat unfold 16 ais8 |
-\repeat unfold 4 a \repeat unfold 4 gis |
-\repeat unfold 4 a \repeat unfold 4 g | 
-\repeat unfold 4 fis \repeat unfold 4 e |
-e8 e8 d8 d8 \repeat unfold 4 cis8 |
-\repeat unfold 4 d \repeat unfold 4 c |
+  \repeat unfold 8 f8 |
+  \repeat unfold 8 e8 |
+  \repeat unfold 8 dis8 |
+  e1 |
+  \repeat unfold 16 ais8 |
+  \repeat unfold 4 a \repeat unfold 4 gis |
+  \repeat unfold 4 a \repeat unfold 4 g |
+  \repeat unfold 4 fis \repeat unfold 4 e |
+  e8 e8 d8 d8 \repeat unfold 4 cis8 |
+  \repeat unfold 4 d \repeat unfold 4 c |
 
 
 }

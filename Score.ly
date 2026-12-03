@@ -1,7 +1,7 @@
 \version "2.26.0"
 \language "deutsch"
 #(set-global-staff-size 19)
-
+\pointAndClickOff
 \paper {
   print-all-headers = ##f
   system-system-spacing.padding = #10
@@ -91,6 +91,45 @@ scoreTwoCelli = #(define-scheme-function () ()
                      }
                    #})
 
+scoreTwoCelliVoice = #(define-scheme-function () ()
+                   #{
+                     \score {
+                       <<
+                          \new Staff <<
+                          $(ly:parser-lookup 'Global)
+                          \new Voice = "voice" { \autoBeamOff $(ly:parser-lookup 'Voice) }
+                        >>
+                        \new Lyrics \lyricsto "voice" $(ly:parser-lookup 'Text)
+                        
+                         \new ChoirStaff <<
+                           \new Staff <<
+                             \clef "bass"
+                             $(ly:parser-lookup 'Global)
+                             $(ly:parser-lookup 'VioloncelloOne)
+                           >>
+                           \new FiguredBass {
+                             \override FiguredBass.BassFigure.font-size = #1.5
+                             $(ly:parser-lookup 'Continuo)
+                           }
+                           \new Staff <<
+                             \clef "bass"
+                             $(ly:parser-lookup 'Global)
+                             $(ly:parser-lookup 'VioloncelloTwo)
+                           >>
+
+                         >>
+                       >>
+                       \layout {
+                         \context {
+                           \Staff
+                           \RemoveEmptyStaves
+                           \override VerticalAxisGroup.remove-first = ##t
+                         }
+                       }
+                       \header { piece = $(ly:parser-lookup 'piece) }
+                     }
+                   #})
+
 \include "C01.ily"
 sCuno = \scoreCello
 
@@ -101,7 +140,7 @@ sCdue = \scoreCello
 sCtre = \scoreVoice
 
 \include "C04.ily"
-sCquattro = \scoreTwoCelli
+sCquattro = \scoreTwoCelliVoice
 
 \include "C05.ily"
 sCcinque = \scoreCello
