@@ -101,7 +101,7 @@ sCdue = \scoreCello
 sCtre = \scoreVoice
 
 \include "C04.ily"
-sCquattro = \scoreCello
+sCquattro = \scoreTwoCelli
 
 \include "C05.ily"
 sCcinque = \scoreCello
