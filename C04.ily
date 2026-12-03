@@ -7,7 +7,7 @@ Global = {
 
 piece = "1b. Recitativo accompagnato e coro"
 
-Violoncello =  \relative f {
+VioloncelloOne =  \relative f {
   f8 ( _\p f8 -. f8 -. f8 ) f8 ( f8 -. f8 -. f8 ) | % 2
   e16 ( gis16 ) h16 ( gis16 ) r16 h16 ( d16 h16 ) r16 gis16 ( h16 gis16
   ) r16 h16 ( d16 h16 ) | % 3
@@ -53,11 +53,26 @@ Violoncello =  \relative f {
   e16 cis'16 d16 fis,16 g8 a8 d,4 r4 \bar "|."
 }
 
+VioloncelloTwo = \relative f {
+\repeat unfold 8 f8 |
+\repeat unfold 8 e8 |
+\repeat unfold 8 dis8 |
+e1 |
+\repeat unfold 16 ais8 |
+\repeat unfold 4 a \repeat unfold 4 gis |
+\repeat unfold 4 a \repeat unfold 4 g | 
+\repeat unfold 4 fis \repeat unfold 4 e |
+e8 e8 d8 d8 \repeat unfold 4 cis8 |
+\repeat unfold 4 d \repeat unfold 4 c |
+
+
+}
+
 Continuo = \figuremode {
   <7/>1 |
+  <7> |
   q |
-  q |
-  <6! 4>2 <_+> |
+  <6! 4>4 <_+>8 <7+ 4 2> <_+>2 |
   <7/>1 |
   s |
   s2 <7/> |
