@@ -5,7 +5,79 @@ Global = {
 \compressEmptyMeasures
 }
 
+\layout {
+      \context {
+        \Staff
+        \RemoveEmptyStaves
+        \override VerticalAxisGroup.remove-first = ##t
+      }
+      \context {
+        \PianoStaff
+        \remove "Keep_alive_together_engraver"
+      }
+    }
+
+
 piece = "Ouverture"
+
+RH = \relative d' {
+  R2.*22 R1*8 | % 31
+  <d fis a>4 <d fis a>8 [ <e g cis>8 ] <d a' d>4 <d a' d>8 [ <d g h>8
+    ] | % 32
+    <cis e a>8 [ <d fis a>8 ] <d g>4 <e a cis>8 [ <fis a d>8 ] r8 <fis a
+        d>8 | % 33
+    <fis a d>2 <e a cis>8 [ <fis a d>8 ] r8 <d fis a>8 | % 34
+    <d g h>4 <g h e>8 [ <a d>8 ] <g cis>4 r8 <g a e'>8 | % 35
+    d'8 [ a8 fis8 d8 ] <cis e a>2 ~ ~ ~ | % 36
+    <cis e a>1 ~ ~ ~ | % 37
+    <cis e a>1 ~ ~ ~ | % 38
+    <cis e a>1 ~ ~ ~ | % 39
+    <cis e a>2 ~ ~ ~ <cis e a>4. <e a cis>8 | \barNumberCheck #40
+    <e h' e>4. <a e'>8 <a e'>4 r8 <a d>8 | % 41
+    <g d'>4 <g cis>4 <fis d'>4 <fis a d>4 | % 42
+    <gis h e>4 <a e'>4 <gis h e>4 <e a cis>4 | % 43
+    <d fis h>4 <d e gis>4 <cis e a>4 r4 | % 44
+    <cis e a>4 <cis e a>8 [ <d gis>8 ] <e a>4 <e a>8 [ <d fis a>8 ] | % 45
+    <e gis>8 [ <cis e a>8 ] <fis a>4 <e gis>8 [ <cis e a>8 ] <cis e a>4
+    | % 46
+    <d a'>4. <e g cis>8 <fis a d>4 r4 | % 47
+    <d fis a>4 <d g h>8 [ <d fis a>8 ] <d fis a>2 ~ ~ ~ | % 48
+    <d fis a>1 | % 49
+    <d fis c'>1 | \barNumberCheck #50
+    <d fis a>2 <dis fis h>2 | % 51
+    h'16 [ a16 h16 c16 ] h8 [ a8 ] g16 [ fis16 g16 a16 ] g8 [ fis8 ] | % 52
+    <e g>4 <e g>8 [ <a dis>8 ] <e h' e>2 ~ ~ ~ | % 53
+    <e h' e>4 <a e'>4 <fis h dis>8 [ <g h e>8 ] r8 <dis fis h>8 | % 54
+    <dis fis h>4. <e h'>8 <dis h'>8 [ <fis h>8 <e g h>8 <e h' e>8 ] | % 55
+    <fis a c>4 <dis fis h>4 <h e gis>2 ~ ~ ~ | % 56
+    <h e gis>1 ~ ~ ~ | % 57
+    <h e gis>1 | % 58
+    <cis e a>1 ~ ~ ~ | % 59
+    <cis e a>2 ~ ~ ~ <cis e a>4. <cis e a>8 | \barNumberCheck #60
+    <d gis>4. <cis fis a>8 <cis eis gis>4 <cis fis a>8 [ <d fis h>8 ] | % 61
+    <cis fis a>4 <cis eis gis>4 <cis fis>2 | % 62
+    <d fis h>4. <e fis cis'>8 <fis h d>4 r4 | % 63
+    <d fis h>4 <e g h>4 <d fis h>4 r8 <fis h>8 | % 64
+    <e h'>8 [ <e ais>8 ] <e ais>4 <e fis cis'>4 <d fis h>8 [ <fis h>8 ]
+    | % 65
+    <e g cis>4 <e fis ais>4 <d fis h>2 | % 66
+    <e a>2 <d fis a>2 | % 67
+    <h d g>4 r8 <d g h>8 <cis e a>2 | % 68
+    <d a' d>4. <g a cis>8 <fis a d>2 | % 69
+    <d fis a>4. <g cis>8 <d a' d>4. <g h d>8 | \barNumberCheck #70
+    <e a cis>8 [ <fis a d>8 ] r8 <fis a d>8 <fis a d>2 | % 71
+    <fis a c>2 <d a' d>4 <d fis a>4 | % 72
+    <d fis c'>1 | % 73
+    <h e g>4. <d fis a>8 <cis e a>2 ~ ~ ~ | % 74
+    <cis e a>1 ~ ~ ~ | % 75
+    <cis e a>2 ~ ~ ~ <cis e a>4 <fis cis'>4 | % 76
+    <fis h>4 <e h'>4 <e a>4 <d a'>4 | % 77
+    <d g>4. <cis e a>8 <d fis a>4 <d fis h>4 | % 78
+    <e h'>4 <e a>4 <d a'>4 <d g>8 [ <e g h>8 ] | % 79
+    <e a cis>4 <fis a d>4 <e a cis>4 r8 <e a cis>8 | \barNumberCheck #80
+    <e a cis>2 <g h e>8 [ <e a cis>8 <fis a d>8 <g h d>8 ] | % 81
+    <e a d>4 <e a cis>4 <fis a d>2 \bar "|."
+    }
 
 Violoncello =  \relative d {
     \repeat volta 2 {
