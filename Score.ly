@@ -1,3 +1,10 @@
+% sostituzioni chiavi
+% Tenor -> Bass
+% sed -i 's/"tenor"/"bass" %{%}/g' *.ily
+%
+% Bass -> Tenor
+% sed -i 's/"bass" %{%}/"tenor"/g' *.ily
+%
 \version "2.26.0"
 \language "deutsch"
 #(set-global-staff-size 19)
@@ -6,6 +13,14 @@
   print-all-headers = ##f
   system-system-spacing.padding = #10
 }
+
+\layout {
+  \context {
+    \Score
+    \override SpacingSpanner.base-shortest-duration = #(ly:make-moment 1/16)
+  }
+}
+
 
 scoreCello = #(define-scheme-function () ()
                 #{
@@ -100,7 +115,7 @@ scoreTwoCelliVoice = #(define-scheme-function () ()
                           \new Voice = "voice" { \autoBeamOff $(ly:parser-lookup 'Voice) }
                         >>
                         \new Lyrics \lyricsto "voice" $(ly:parser-lookup 'Text)
-                        
+
                          \new ChoirStaff <<
                            \new Staff <<
                              \clef "bass"
@@ -130,8 +145,37 @@ scoreTwoCelliVoice = #(define-scheme-function () ()
                      }
                    #})
 
+scoreCembalo = #(define-scheme-function () ()
+                   #{
+                     \score {
+                       \new PianoStaff <<
+                          \new Staff <<
+                          $(ly:parser-lookup 'Global)
+                           { $(ly:parser-lookup 'RH) }
+                        >>
+                           \new FiguredBass {
+                             \override FiguredBass.BassFigure.font-size = #1.5
+                             $(ly:parser-lookup 'Continuo)
+                           }
+                           \new Staff <<
+                             \clef "bass"
+                             $(ly:parser-lookup 'Global)
+                             $(ly:parser-lookup 'Violoncello)
+                           >>
+                       >>
+                       \layout {
+                         \context {
+                           \Staff
+                           \RemoveEmptyStaves
+                           \override VerticalAxisGroup.remove-first = ##t
+                         }
+                       }
+                       \header { piece = $(ly:parser-lookup 'piece) }
+                     }
+                   #})
+
 \include "C01.ily"
-sCuno = \scoreCello
+sCuno = \scoreCembalo
 
 \include "C02.ily"
 sCdue = \scoreCello
